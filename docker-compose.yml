@@ -1,0 +1,27 @@
+services:
+  app:
+    image: php:8.3-alpine
+    container_name: app.test
+    working_dir: /app
+    volumes: 
+    - ".:/app"
+    ports:
+      - "8888:8888"
+    command: "php -S 0.0.0.0:8888"
+
+  db:
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
+    ports:
+      - "3306:3306" # HOST:CONTAINER
+    volumes:
+      - gym-mysql-data:/var/lib/mysql
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_ROOT_PASSWORD: ${DB_PASS}
+      MYSQL_PASSWORD: ${DB_PASS}
+
+volumes:
+  gym-mysql-data:

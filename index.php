@@ -18,10 +18,17 @@ $dotenv = Dotenv::createImmutable(__DIR__);
 $dotenv->load();
 
 // DB connection
+$conn = null;
 try {
-    $conn = mysqli_connect($_ENV['DB_HOST'], $_ENV['DB_USER'], $_ENV['DB_PASS'], $_ENV['DB_NAME']);
+    $conn = mysqli_connect("localhost", "root", "password", "gym", 3306);
+    if ($conn->connect_error) {
+        print($conn->connect_error);
+        header('Location: /views/error.html', true, 302);
+    }
 } catch (Exception $e) {
-    header('Location: /error', true, 302);
+    // TODO: log error message
+    print($e->getMessage());
+    header('Location: /views/error.html', true, 302);
 }
 
 require __DIR__ . '/configs/path_constants.php';
